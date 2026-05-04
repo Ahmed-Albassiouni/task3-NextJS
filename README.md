@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js 14 Task Manager
 
-## Getting Started
+A full-stack, production-ready task management application built with Next.js App Router, TypeScript, Mongoose, and Tailwind CSS.
 
-First, run the development server:
+## Features
+
+- **Next.js App Router**: Uses the latest features of Next.js for routing, data fetching, and layouts.
+- **Server Actions**: Uses Next.js Server Actions for secure and highly performant data mutations (Create, Update, Delete).
+- **API Routes**: Includes fully functional REST API routes (`/api/tasks`) capable of filtering and querying the database directly.
+- **MongoDB**: Connects locally to MongoDB using Mongoose, with a strict and strongly-typed schema.
+- **Tailwind CSS**: A beautiful dark mode interface with glassmorphic effects, responsive design, and smooth transitions.
+- **TypeScript**: Written entirely in TypeScript for maximum type safety.
+- **Client & Server Components**: Proper separation of concerns; combining fast initial server renders with interactive client components.
+- **Notifications**: Includes `react-hot-toast` for real-time user feedback.
+
+## Setup Instructions
+
+### 1. Prerequisites
+
+Make sure you have [Node.js](https://nodejs.org/) and [MongoDB](https://www.mongodb.com/) installed and running locally.
+
+### 2. Environment Variables
+
+Create a `.env.local` file in the root directory and add your MongoDB connection string. (This is already set up to use your local MongoDB instance by default).
+
+```bash
+MONGODB_URI="mongodb://127.0.0.1:27017/nextjs-task3"
+```
+
+### 3. Install Dependencies
+
+Install the project dependencies using npm:
+
+```bash
+npm install
+```
+
+### 4. Run the Development Server
+
+Start the Next.js development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API Documentation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `GET /api/tasks` - Fetches all tasks. Accepts a `?search=` query parameter to filter by title or description.
+- `POST /api/tasks` - Creates a new task.
+- `GET /api/tasks/:id` - Fetches a single task by ID.
+- `PUT /api/tasks/:id` - Updates a task by ID.
+- `DELETE /api/tasks/:id` - Deletes a task by ID.
